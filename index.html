@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew & Bliss — Coffee Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #161616;
+      --muted: #9aa1a6;
+      --text: #f5f7f8;
+      --accent: #c38d5e; /* latte */
+      --accent-2: #794d27; /* espresso */
+      --max: 1200px;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(92%, var(--max)); margin-inline: auto; }
+
+    /* NAV */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(140%) blur(8px);
+      background: rgba(15,15,15,.55); border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.5px; }
+    .brand .logo { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #d5a273, #7a4e2a 60%, #2a190d 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.06); }
+    .brand span { font-family: "Playfair Display", serif; font-size: 1.1rem; }
+
+    .links { display:flex; gap: 26px; align-items:center; }
+    .links a { color: var(--muted); font-weight:500; }
+    .links a:hover { color: var(--text); }
+    .cta { padding: 10px 16px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-radius: 999px; box-shadow: var(--shadow); border: 0; font-weight: 600; }
+
+    /* MOBILE MENU */
+    #nav-toggle { display:none; }
+    .menu-btn { display:none; cursor:pointer; }
+    @media (max-width: 880px){
+      .links { position: fixed; inset: 64px 0 auto 0; background: rgba(15,15,15,.95); border-top: 1px solid rgba(255,255,255,.06); padding: 24px; display:none; flex-direction: column; text-align:center; }
+      .menu-btn { display:block; }
+      #nav-toggle:checked ~ .links { display:flex; }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: clamp(560px, 92vh, 820px);
+      display:grid; place-items:center; position:relative; isolation:isolate; overflow:hidden;
+      background: linear-gradient(rgba(15,15,15,.35), rgba(15,15,15,.8)), url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=2100&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+    }
+    .hero .container { display:grid; gap: 14px; justify-items:center; text-align:center; }
+    .eyebrow { color: var(--accent); letter-spacing: .2em; text-transform: uppercase; font-size: .9rem; font-weight:700; }
+    h1 { font-family: "Playfair Display", serif; font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.08; margin: 0; }
+    .lead { max-width: 62ch; color: #e6e8ea; font-size: clamp(1rem, 2.3vw, 1.2rem); }
+    .actions { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+    .btn { display:inline-block; padding: 12px 18px; border-radius: 999px; font-weight: 600; border: 1px solid rgba(255,255,255,.12); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border:0; box-shadow: var(--shadow); }
+    .btn.ghost { background: transparent; color: var(--text); }
+
+    /* FEATURES / STORY */
+    .split { display:grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items:center; margin: 84px 0; }
+    .chip { display:inline-flex; align-items:center; gap:8px; padding: 8px 12px; background: #1d1d1d; border-radius: 999px; border: 1px solid rgba(255,255,255,.06); color: var(--muted); font-size:.9rem; }
+    .chip .dot { width:10px; height:10px; border-radius:50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(195,141,94,.25); }
+    .kicker { font-family: "Playfair Display", serif; font-size: clamp(1.4rem, 3.2vw, 2rem); margin: 10px 0 14px; }
+    .copy { color: var(--muted); }
+    .stat-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .stat { background: var(--card); padding: 18px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.06); text-align:center; }
+    .stat b { font-size: 1.6rem; display:block; }
+
+    .photo-card { border-radius: var(--radius); overflow:hidden; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.08); }
+    .photo-card img { aspect-ratio: 4/3; object-fit: cover; }
+
+    @media (max-width: 980px){ .split { grid-template-columns: 1fr; } }
+
+    /* MENU */
+    .section-title { display:flex; gap:10px; align-items:center; margin: 90px 0 18px; }
+    .section-title h2 { font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 3.6vw, 2.4rem); margin:0; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, #1b1b1b, #141414);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); display:flex; flex-direction: column; gap: 12px;
+    }
+    .price { margin-left:auto; padding:6px 10px; border-radius:999px; background:#212121; border:1px solid rgba(255,255,255,.08); }
+    .tag { font-size:.85rem; color: var(--muted); }
+    .thumb { border-radius: 14px; overflow:hidden; border:1px solid rgba(255,255,255,.06); }
+    .thumb img { aspect-ratio: 16/10; object-fit: cover; }
+
+    @media (max-width: 980px){ .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px){ .grid { grid-template-columns: 1fr; } }
+
+    /* TESTIMONIALS */
+    .testimonials { margin: 84px 0; display:grid; gap:18px; grid-template-columns: 1fr 1fr; }
+    .quote { background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .quote p { color: #d2d7db; }
+    .quote .who { display:flex; align-items:center; gap:10px; margin-top: 12px; color: var(--muted); }
+    .avatar { width: 36px; height: 36px; border-radius:50%; background: linear-gradient(135deg, #d9a878, #734826); }
+    @media (max-width: 900px){ .testimonials { grid-template-columns: 1fr; } }
+
+    /* GALLERY */
+    .masonry { display:grid; grid-template-columns: 1.2fr .8fr 1fr; gap: 14px; }
+    .masonry img { border-radius: 14px; height: 100%; object-fit: cover; border:1px solid rgba(255,255,255,.06); }
+    @media (max-width: 900px){ .masonry { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 580px){ .masonry { grid-template-columns: 1fr; } }
+
+    /* CONTACT / FOOTER */
+    .contact { display:grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin: 84px 0; }
+    .card form { display:grid; gap: 12px; }
+    .input { width: 100%; padding: 12px 14px; border-radius: 12px; background: #0f0f0f; color: var(--text); border:1px solid rgba(255,255,255,.08); }
+
+    footer { border-top: 1px solid rgba(255,255,255,.06); padding: 26px 0; color: var(--muted); }
+    .foot { display:flex; justify-content: space-between; align-items:center; gap: 10px; flex-wrap: wrap; }
+
+    /* UTIL */
+    .spacer { height: 22px; }
+    .pill { padding: 6px 10px; border-radius: 999px; background: #212121; border:1px solid rgba(255,255,255,.06); color: var(--muted); font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Brew & Bliss</span>
+      </div>
+      <label class="menu-btn" for="nav-toggle" aria-label="Toggle navigation">☰</label>
+      <input type="checkbox" id="nav-toggle" aria-hidden="true" />
+      <nav class="links">
+        <a href="#story">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="#menu" class="cta">Order Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">EST. 2015 • Kurnool</span>
+      <h1>Handcrafted Coffee, 
+        <br/>Poured With Love</h1>
+      <p class="lead">From ethically sourced beans to small‑batch roasting, every cup is brewed to perfection. Join us for a cozy corner, friendly faces, and the aroma of fresh coffee.</p>
+      <div class="actions">
+        <a href="#menu" class="btn primary">Explore Menu</a>
+        <a href="#story" class="btn ghost">Our Story</a>
+      </div>
+      <span class="pill">Open daily: 7:00 AM – 10:00 PM</span>
+    </div>
+  </section>
+
+  <!-- STORY / FEATURES -->
+  <section id="story" class="container split">
+    <div>
+      <span class="chip"><span class="dot"></span> Sustainable & Local</span>
+      <h3 class="kicker">A neighborhood space built around great coffee.</h3>
+      <p class="copy">We partner with small farms and roast in‑house for maximum freshness. Our baristas are certified coffee nerds who love to share brew tips and flavor notes with you. Whether you’re meeting friends or powering through a study session, make yourself at home.</p>
+      <div class="stat-grid">
+        <div class="stat"><b>25+</b><span>Origins Tasted</span></div>
+        <div class="stat"><b>4.8★</b><span>Average Rating</span></div>
+        <div class="stat"><b>10k+</b><span>Happy Sips</span></div>
+      </div>
+    </div>
+    <div class="photo-card">
+      <img src="https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1600&auto=format&fit=crop" alt="Pour over coffee being brewed"/>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="container">
+    <div class="section-title">
+      <span class="pill">Popular Picks</span>
+      <h2>Signature Menu</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop" alt="Cappuccino"/></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 style="margin:0;">Cappuccino</h3>
+          <span class="price">₹160</span>
+        </div>
+        <p class="tag">Velvety foam, double shot espresso.</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?q=80&w=1200&auto=format&fit=crop" alt="Cold Brew"/></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 style="margin:0;">Cold Brew</h3>
+          <span class="price">₹180</span>
+        </div>
+        <p class="tag">18‑hour steep, low acidity, smooth.</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200&auto=format&fit=crop" alt="Mocha"/></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 style="margin:0;">Mocha</h3>
+          <span class="price">₹190</span>
+        </div>
+        <p class="tag">Single‑origin cocoa with espresso.</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=1200&auto=format&fit=crop" alt="Flat White"/></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 style="margin:0;">Flat White</h3>
+          <span class="price">₹170</span>
+        </div>
+        <p class="tag">Silky microfoam, bold espresso base.</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1494415859740-21e878dd929d?q=80&w=1200&auto=format&fit=crop" alt="Caramel Latte"/></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 style="margin:0;">Caramel Latte</h3>
+          <span class="price">₹200</span>
+        </div>
+        <p class="tag">House caramel, creamy & comforting.</p>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=1200&auto=format&fit=crop" alt="Iced Matcha"/></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <h3 style="margin:0;">Iced Matcha</h3>
+          <span class="price">₹210</span>
+        </div>
+        <p class="tag">Ceremonial grade, lightly sweetened.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="container testimonials">
+    <article class="quote">
+      <p>“Best cappuccino in town! The vibe is cozy and the playlist is always on point.”</p>
+      <div class="who"><span class="avatar" aria-hidden="true"></span> Riya, Student</div>
+    </article>
+    <article class="quote">
+      <p>“Love their cold brew. Smooth, chocolatey, and keeps me going through work.”</p>
+      <div class="who"><span class="avatar" aria-hidden="true"></span> Arjun, Designer</div>
+    </article>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="container">
+    <div class="section-title">
+      <span class="pill">Inside Peek</span>
+      <h2>Our Space</h2>
+    </div>
+    <div class="masonry">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop" alt="Coffee beans"/>
+      <img src="https://images.unsplash.com/photo-1513442542250-854d436a73f2?q=80&w=1200&auto=format&fit=crop" alt="Cafe interior"/>
+      <img src="https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?q=80&w=1200&auto=format&fit=crop" alt="Latte art"/>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container contact">
+    <div class="card">
+      <h2 style="font-family: 'Playfair Display', serif; margin:0 0 8px;">Visit Us</h2>
+      <p class="copy">Brew & Bliss, MG Road, Kurnool, AP 518001<br/>Phone: +91 98765 43210</p>
+      <div class="spacer"></div>
+      <p class="pill">Weekdays: 7:00 AM – 10:00 PM • Weekends: 8:00 AM – 11:00 PM</p>
+      <div class="spacer"></div>
+      <iframe title="Map" src="https://www.google.com/maps?q=Kurnool&output=embed" style="width:100%; height:260px; border:0; border-radius:14px;"></iframe>
+    </div>
+    <div class="card">
+      <h2 style="font-family: 'Playfair Display', serif; margin:0 0 8px;">Send a Message</h2>
+      <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll get back to you soon.');">
+        <input class="input" placeholder="Your Name" required />
+        <input class="input" type="email" placeholder="Email" required />
+        <textarea class="input" rows="5" placeholder="How can we help?" required></textarea>
+        <button class="cta" type="submit" style="width:max-content;">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand"><div class="logo"></div><span>Brew & Bliss</span></div>
+      <small>© <span id="y"></span> Brew & Bliss. All rights reserved.</small>
+      <div style="display:flex; gap:10px;">
+        <a class="pill" href="#">Instagram</a>
+        <a class="pill" href="#">Facebook</a>
+        <a class="pill" href="#">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
